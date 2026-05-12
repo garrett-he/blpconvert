@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/blp", "crates/blpconvert"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "BSD-2-Clause"
+repository = "https://github.com/garrett-he/blpconvert"
+authors = ["Garrett"]
+
+[workspace.dependencies]
+blp = { path = "crates/blp", version = "0.1.0" }
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive", "wrap_help"] }
+image = { version = "0.25", default-features = false, features = [
+    "bmp",
+    "jpeg",
+    "png",
+    "tga",
+] }
+thiserror = "2.0"
+
+# Aggressive but non-annoying lint baseline. `just clippy` adds `-D warnings`,
+# so everything here becomes a hard failure in CI.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unused_lifetimes = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.dev]
+opt-level = 1

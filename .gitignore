@@ -1,0 +1,13 @@
+# Rust build output
+/target
+
+# Generated artefacts
+/out
+*.profraw
+lcov.info
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp

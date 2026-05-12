@@ -1,0 +1,18 @@
+[package]
+name = "blp"
+description = "Decoder and encoder for Blizzard's BLP1/BLP2 texture containers"
+keywords = ["blp", "wow", "warcraft", "texture", "dxt"]
+categories = ["multimedia::images", "parser-implementations"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+image.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
